@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Turuvolu Sankranti Premier League</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header class="admin-header">
+    <h1>🏏 TSPL SEASON 3 — ADMIN PANEL</h1>
+    <p>View, filter, and manage registered players</p>
+</header>
+
+<div class="admin-container">
+
+    <!-- SUMMARY STATS -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span id="totalPlayers">0</span>
+            <p>Total Registered</p>
+        </div>
+        <div class="stat-card">
+            <span id="onlineCount">0</span>
+            <p>Online Payments</p>
+        </div>
+        <div class="stat-card">
+            <span id="offlineCount">0</span>
+            <p>Offline Payments</p>
+        </div>
+        <div class="stat-card">
+            <span id="filteredCount">0</span>
+            <p>Showing Now</p>
+        </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="controls-card">
+        <input type="text" id="searchInput" placeholder="Search by player name or mobile...">
+        <input type="text" id="searchTxn" placeholder="Search by Transaction ID...">
+
+        <select id="filterRole">
+            <option value="">All Roles</option>
+            <option>Batsman</option>
+            <option>Bowler</option>
+            <option>All Rounder</option>
+            <option>Wicket Keeper</option>
+        </select>
+
+        <select id="filterBatting">
+            <option value="">All Batting Styles</option>
+            <option>Right Hand</option>
+            <option>Left Hand</option>
+        </select>
+
+        <select id="filterPayment">
+            <option value="">All Payments</option>
+            <option>Online Payment</option>
+            <option>Offline Payment</option>
+        </select>
+
+        <button id="resetFilters" class="btn-secondary">Reset</button>
+        <button id="exportCsv" class="btn-primary">Export CSV</button>
+    </div>
+
+    <!-- PLAYERS TABLE -->
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Mobile</th>
+                    <th>WhatsApp</th>
+                    <th>Role</th>
+                    <th>Batting</th>
+                    <th>Bowling</th>
+                    <th>Payment</th>
+                    <th>Transaction ID</th>
+                    <th>Registered At</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="playersTableBody">
+                <!-- Rows are populated by admin.js -->
+            </tbody>
+        </table>
+        <p id="noDataMsg" class="no-data">No players found matching your filters.</p>
+    </div>
+
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

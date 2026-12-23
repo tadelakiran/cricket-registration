@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turuvolu Sankranti Premier League</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <h1>🏏 TURUVOLU</h1>
+        <h2>SANKRANTI PREMIER LEAGUE</h2>
+        <h2>SEASON - 3</h2>
+        <p>FOUR TEAMS • ONE DREAM • ONE CHAMPION</p>
+    </div>
+</header>
+
+<div class="container">
+    <div class="form-card">
+
+        <h2 class="section-title">PLAYER REGISTRATION</h2>
+        <p class="subtitle">Register yourself and become part of the cricket celebration!</p>
+
+        <form id="registrationForm">
+
+            <div class="form-group">
+                <label>1. Player Name *</label>
+                <input type="text" id="playerName" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label>2. Mobile Number *</label>
+                <input type="tel" id="mobile" placeholder="Enter mobile number" pattern="[0-9]{10}" maxlength="10" required>
+            </div>
+
+            <div class="form-group">
+                <label>3. Age *</label>
+                <input type="number" id="age" placeholder="Enter your age" min="10" max="100" required>
+            </div>
+
+            <div class="form-group">
+                <label>4. WhatsApp Number *</label>
+                <input type="tel" id="whatsapp" placeholder="Enter WhatsApp number" pattern="[0-9]{10}" maxlength="10" required>
+            </div>
+
+            <div class="form-group">
+                <label>5. Player Role *</label>
+                <select id="role" required>
+                    <option value="">Select your role</option>
+                    <option>Batsman</option>
+                    <option>Bowler</option>
+                    <option>All Rounder</option>
+                    <option>Wicket Keeper</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>6. Batting Style *</label>
+                <select id="batting" required>
+                    <option value="">Select batting style</option>
+                    <option>Right Hand</option>
+                    <option>Left Hand</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>7. Bowling Style *</label>
+                <select id="bowling" required>
+                    <option value="">Select bowling style</option>
+                    <option>Right Arm Fast</option>
+                    <option>Left Arm Fast</option>
+                    <option>Right Arm Medium</option>
+                    <option>Left Arm Medium</option>
+                    <option>Right Arm Off spin</option>
+                    <option>Right Arm Leg Spin</option>
+                    <option>Do Not Bowl</option>
+                </select>
+            </div>
+
+            <!-- PAYMENT -->
+            <div class="payment-box">
+                <h3>8. REGISTRATION FEE</h3>
+                <div class="fee">₹600 /-</div>
+
+                <p class="fee-note">
+                    Registration fee is mandatory for every player.<br>
+                    Free Tshirt will be provided by the management.
+                </p>
+
+                <div class="payment-option">
+                    <strong>ONLINE PAYMENT</strong>
+                    <p>Scan the official QR code below to pay ₹600.</p>
+
+                    <div class="qr-placeholder">
+                        <img src="rk anna sc.jpeg" alt="Payment QR Code">
+                    </div>
+
+                    <p>After payment, keep your transaction screenshot for verification.</p>
+                </div>
+
+                <div class="payment-option">
+                    <strong>OFFLINE PAYMENT</strong>
+                    <p>For offline registration fee payment, contact:</p>
+                    <h3 class="contact-number">📞 7569500603</h3>
+                    <p>This is organiser's contact number.</p>
+                </div>
+            </div>
+
+            <div class="form-group payment-method-group">
+                <label>Payment Method *</label>
+                <select id="paymentMethod" required>
+                    <option value="">Select payment method</option>
+                    <option>Online Payment</option>
+                    <option>Offline Payment</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Transaction ID (Online payment only)</label>
+                <input type="text" id="transaction" placeholder="Enter your payment transaction ID">
+            </div>
+
+            <button type="submit" class="submit-btn">
+                REGISTER NOW 🏏
+            </button>
+
+            <p class="note">
+                - Please verify all details before submitting your registration.
+            </p>
+
+        </form>
+    </div>
+</div>
+
+<footer>
+    © 2026 <span>TURUVOLU SANKRANTI PREMIUM LEAGUE</span>
+    <br><br>
+    POWERED BY CRICKET • PASSION • TEAM SPIRIT 🏏
+</footer>
+<!-- SUCCESS POP-UP MODAL -->
+<div id="successModal" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-icon">🏏</div>
+        <h2>Registration Successful!</h2>
+        <p class="modal-subtitle">Your details have been saved for TSPL Season 3.</p>
+
+        <div id="modalDetails" class="modal-details">
+            <!-- Player summary injected by script.js -->
+        </div>
+
+        <p class="modal-note">
+            Please keep your payment screenshot ready and contact the organisers to confirm your spot.
+        </p>
+
+        <button id="closeModalBtn" class="submit-btn modal-btn">DONE</button>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

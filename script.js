@@ -1,6 +1,9 @@
-document.getElementById("registrationForm").addEventListener("submit", function (e) {
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx9FCPtZtiK2NhyMm7P694QXdrdQJZiu3xhr3XdDS-keZ8JgpfnCllMfNqmgBMLC_CUcg/exec";
+
+document.getElementById("registrationForm").addEventListener("submit", async function (e) {
     e.preventDefault();
 
+    const submitBtn = document.querySelector(".submit-btn");
     const name = document.getElementById("playerName").value.trim();
     const mobile = document.getElementById("mobile").value.trim();
     const age = Number(document.getElementById("age").value);
@@ -26,7 +29,6 @@ document.getElementById("registrationForm").addEventListener("submit", function 
         return;
     }
 
-    // Create a player object
     const playerData = {
         id: Date.now(),
         name,
@@ -41,28 +43,38 @@ document.getElementById("registrationForm").addEventListener("submit", function 
         registeredAt: new Date().toLocaleString()
     };
 
-    // Save to localStorage
-    const players = JSON.parse(localStorage.getItem("tspl_players")) || [];
-    players.push(playerData);
-    localStorage.setItem("tspl_players", JSON.stringify(players));
+    submitBtn.disabled = true;
+    submitBtn.textContent = "SUBMITTING...";
 
-    // Show custom success modal
-    const modal = document.getElementById("successModal");
-    const modalDetails = document.getElementById("modalDetails");
+    try {
+        await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify(playerData)
+        });
 
-    modalDetails.innerHTML = `
-        <div><span>Player:</span> ${name}</div>
-        <div><span>Mobile:</span> ${mobile}</div>
-        <div><span>Role:</span> ${role}</div>
-        <div><span>Batting / Bowling:</span> ${batting} / ${bowling}</div>
-        <div><span>Payment:</span> ${payment}</div>
-        <div><span>Transaction ID:</span> ${transaction || "N/A"}</div>
-    `;
+        const modal = document.getElementById("successModal");
+        const modalDetails = document.getElementById("modalDetails");
 
-    modal.classList.add("show");
+        modalDetails.innerHTML = `
+            <div><span>Player:</span> ${name}</div>
+            <div><span>Mobile:</span> ${mobile}</div>
+            <div><span>Role:</span> ${role}</div>
+            <div><span>Batting / Bowling:</span> ${batting} / ${bowling}</div>
+            <div><span>Payment:</span> ${payment}</div>
+            <div><span>Transaction ID:</span> ${transaction || "N/A"}</div>
+        `;
 
-    // Clear the form after submission
-    document.getElementById("registrationForm").reset();
+        modal.classList.add("show");
+        document.getElementById("registrationForm").reset();
+    } catch (error) {
+        alert("Error submitting registration. Please check your internet connection and try again.");
+        console.error(error);
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "REGISTER NOW 🏏";
+    }
 });
 
 // Close modal when clicking "DONE" or outside the box

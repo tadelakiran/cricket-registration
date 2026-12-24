@@ -1,14 +1,32 @@
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx9FCPtZtiK2NhyMm7P694QXdrdQJZiu3xhr3XdDS-keZ8JgpfnCllMfNqmgBMLC_CUcg/exec";
+
 const tableBody = document.getElementById("playersTableBody");
 const noDataMsg = document.getElementById("noDataMsg");
 const searchInput = document.getElementById("searchInput");
+const searchTxn = document.getElementById("searchTxn");
 const filterRole = document.getElementById("filterRole");
 const filterBatting = document.getElementById("filterBatting");
 const filterPayment = document.getElementById("filterPayment");
 const resetBtn = document.getElementById("resetFilters");
 const exportBtn = document.getElementById("exportCsv");
-const searchTxn = document.getElementById("searchTxn");
 
-let allPlayers = JSON.parse(localStorage.getItem("tspl_players")) || [];
+let allPlayers = [];
+
+async function loadPlayers() {
+    noDataMsg.textContent = "Loading players...";
+    noDataMsg.style.display = "block";
+    tableBody.innerHTML = "";
+
+    try {
+        const res = await fetch(SCRIPT_URL);
+        allPlayers = await res.json();
+        noDataMsg.textContent = "No players found matching your filters.";
+        renderTable();
+    } catch (error) {
+        noDataMsg.textContent = "Failed to load players. Please refresh the page.";
+        console.error(error);
+    }
+}
 
 function updateStats(filteredList) {
     document.getElementById("totalPlayers").textContent = allPlayers.length;
@@ -29,17 +47,21 @@ function getFilteredPlayers() {
     const payment = filterPayment.value;
 
     return allPlayers.filter(p => {
+        const nameStr = String(p.name || "").toLowerCase();
+        const mobileStr = String(p.mobile || "");
+        const whatsappStr = String(p.whatsapp || "");
+        const txnStr = String(p.transaction || "").toLowerCase();
+
         const matchesSearch =
-            p.name.toLowerCase().includes(query) ||
-            p.mobile.includes(query) ||
-            p.whatsapp.includes(query);
-            const matchesTxn =
-            !txnQuery || (p.transaction || "").toLowerCase().includes(txnQuery);
+            nameStr.includes(query) ||
+            mobileStr.includes(query) ||
+            whatsappStr.includes(query);
+        const matchesTxn = !txnQuery || txnStr.includes(txnQuery);
         const matchesRole = !role || p.role === role;
         const matchesBatting = !batting || p.batting === batting;
         const matchesPayment = !payment || p.payment === payment;
 
-        return matchesSearch && matchesRole && matchesBatting && matchesPayment && matchesTxn;
+        return matchesSearch && matchesTxn && matchesRole && matchesBatting && matchesPayment;
     });
 }
 
@@ -74,18 +96,29 @@ function renderTable() {
             <td>${player.transaction}</td>
             <td>${player.registeredAt}</td>
             <td>
-                <button class="btn-delete" onclick="deletePlayer(${player.id})">Delete</button>
+                <button class="btn-delete" onclick="deletePlayer('${player.id}')">Delete</button>
             </td>
         `;
         tableBody.appendChild(row);
     });
 }
 
-function deletePlayer(id) {
+async function deletePlayer(id) {
     if (!confirm("Are you sure you want to remove this player?")) return;
-    allPlayers = allPlayers.filter(p => p.id !== id);
-    localStorage.setItem("tspl_players", JSON.stringify(allPlayers));
-    renderTable();
+
+    try {
+        await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify({ action: "delete", id })
+        });
+        allPlayers = allPlayers.filter(p => String(p.id) !== String(id));
+        renderTable();
+    } catch (error) {
+        alert("Could not delete player. Try again.");
+        console.error(error);
+    }
 }
 
 function exportToCsv() {
@@ -142,5 +175,5 @@ resetBtn.addEventListener("click", () => {
 
 exportBtn.addEventListener("click", exportToCsv);
 
-// Initial load
-renderTable();
+// Initial load from Google Sheets
+loadPlayers();
